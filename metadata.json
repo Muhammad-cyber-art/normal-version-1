@@ -1,0 +1,8 @@
+{
+  "name": "TDIU-TF",
+  "description": "Toshkent davlat iqtisodiyot universiteti To'rtko'l fakulteti (TDIU TF) rasmiy veb-sayti. Ta'lim yo'nalishlari, kafedralar, yangiliklar, qabul va talabalar portali.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

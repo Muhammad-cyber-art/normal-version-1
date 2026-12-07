@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        window.addEventListener(
+          'unhandledrejection',
+          function (e) {
+            var msg = e && e.reason && (e.reason.message || String(e.reason));
+            if (
+              typeof msg === 'string' &&
+              (msg.indexOf('WebSocket closed without opened') !== -1 ||
+                msg.indexOf('failed to connect to websocket') !== -1)
+            ) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+        var origError = console.error;
+        console.error = function () {
+          var firstArg = arguments[0];
+          if (
+            typeof firstArg === 'string' &&
+            (firstArg.indexOf('[vite] failed to connect to websocket') !== -1 ||
+              firstArg.indexOf('WebSocket closed without opened') !== -1)
+          ) {
+            return;
+          }
+          return origError.apply(console, arguments);
+        };
+      })();
+    </script>
+    <link rel="icon" href="/tdiutf.png" />
+    <link rel="apple-touch-icon" href="/tdiutf.png" />
+    <title>TDIU TF</title>
+    <meta name="description" content="Toshkent davlat iqtisodiyot universiteti To'rtko'l fakulteti (TDIU TF) rasmiy veb-sayti. Ta'lim yo'nalishlari, kafedralar, yangiliklar, qabul va talabalar portali." />
+    <meta property="og:title" content="TDIU TF" />
+    <meta property="og:description" content="Toshkent davlat iqtisodiyot universiteti To'rtko'l fakulteti (TDIU TF) rasmiy veb-sayti. Ta'lim yo'nalishlari, kafedralar, yangiliklar, qabul va talabalar portali." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Ysabeau+Office:ital,wght@0,1..1000;1,1..1000&family=Gruppo&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
